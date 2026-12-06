@@ -151,3 +151,7 @@ npm test
 - **HTTP Client:** Axios
 - **Database:** SQLite via better-sqlite3
 - **Testing:** Jest (unit), Cypress (E2E)
+
+## License
+
+My code in this repository is released under the [MIT License](LICENSE). That does not cover the starter files that came with the original take-home assignment, which I did not write: `cypress/e2e/test.cy.js`, `cypress.config.js` and `.devcontainer/devcontainer.json`.
