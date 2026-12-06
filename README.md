@@ -10,27 +10,16 @@ It started as a backend take-home (the "Lookup Service – Level 2" exercise), s
 
 ## Architecture
 
-```
-Client Request
-      │
-      ▼
-┌─────────────┐
-│   Express    │  ← routes.js
-│   Router     │
-└──────┬──────┘
-       │
-       ▼
-┌─────────────┐     ┌──────────┐
-│   Service    │────▶│  SQLite   │  cache hit → return immediately
-│    Layer     │     │   Cache   │
-└──────┬──────┘     └──────────┘
-       │ cache miss
-       ▼
-┌─────────────┐     ┌──────────────────────┐
-│  API Client  │────▶│  Credit Data REST API │
-│  (3 parallel │     │  (external service)   │
-│   requests)  │     └──────────────────────┘
-└─────────────┘
+```mermaid
+flowchart TD
+    C[Client] -->|GET /credit-data/:ssn| R[Express router<br/>routes.js]
+    R --> S[Service layer<br/>creditDataService.js]
+    S -->|lookup| DB[(SQLite cache<br/>db.js)]
+    DB -->|cache hit: return immediately| S
+    S -->|cache miss| A[API client<br/>creditDataClient.js]
+    A -->|3 requests in parallel| U[Credit Data REST API<br/>personal details, debt, income]
+    A -->|merged response| S
+    S -->|store| DB
 ```
 
 ### Project Structure
