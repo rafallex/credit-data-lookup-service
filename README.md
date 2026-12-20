@@ -1,5 +1,7 @@
 # Credit Data Lookup Service
 
+[![Tests](https://github.com/rafallex/credit-data-lookup-service/actions/workflows/tests.yml/badge.svg)](https://github.com/rafallex/credit-data-lookup-service/actions/workflows/tests.yml)
+
 A RESTful backend service that aggregates credit data from multiple upstream API endpoints and serves it through a unified interface with SQLite caching.
 
 ## Overview
@@ -123,6 +125,8 @@ Two layers of tests:
 
 - **Unit tests (Jest)** — four tests covering the service's cache-aside logic with `db` and the API client mocked out: cache hit (no API call), cache miss (fetch then store), error propagation, and "don't cache on failure." `creditDataService.js` is at 100% statement/branch/function coverage.
 - **E2E tests (Cypress)** — six specs that hit the running server against the live upstream API: the `/ping` health check, three named SSN aggregations (Emma, Billy, Gail), a 404 for an unknown SSN, and a repeat-request check that confirms the cached response matches the first. This file is the take-home's grading spec and is left unmodified.
+
+GitHub Actions runs the Jest tests on Node 22 and 24 for every push to `main` and every pull request ([`tests.yml`](.github/workflows/tests.yml)). The Cypress specs depend on the live upstream API, so they are run by hand.
 
 ```bash
 # Unit tests (Jest, with coverage)

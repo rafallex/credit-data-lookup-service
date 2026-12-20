@@ -1,0 +1,30 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Jest unit tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      # The unit tests mock the database and the upstream API, so install scripts
+      # are skipped: no native better-sqlite3 build and no Cypress binary download.
+      # The Cypress E2E spec calls the live upstream API and is run by hand.
+      - run: npm ci --ignore-scripts
+      - run: npm run test:unit
